@@ -1,4 +1,4 @@
-const statusStyles = {
+export const statusStyles = {
   'In development': {
     color: '#d29922',
     background: 'rgba(210,153,34,0.13)',

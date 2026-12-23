@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import Link from 'next/link'
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -32,7 +33,7 @@ export default function Navbar() {
         justifyContent: 'space-between',
         padding: '16px 32px',
       }}>
-        <a href="#" style={{ textDecoration: 'none' }}>
+        <Link href="/" style={{ textDecoration: 'none' }}>
           <div className="mono" style={{ color: 'var(--accent)', fontSize: '13px', letterSpacing: '0.05em' }}>
             bk@briankilpatrick.dev:~$
             <span style={{
@@ -45,15 +46,15 @@ export default function Navbar() {
               animation: 'blink 1.2s step-end infinite',
             }} />
           </div>
-        </a>
+        </Link>
 
         <div className="desktop-nav" style={{ display: 'flex', gap: '24px' }}>
-          <a href="#about" className="mono" style={linkStyle}>./about</a>
-          <a href="#experience" className="mono" style={linkStyle}>./experience</a>
-          <a href="#projects" className="mono" style={linkStyle}>./projects</a>
-          <a href="#cyber" className="mono" style={linkStyle}>./cyber</a>
-          <a href="#blog" className="mono" style={linkStyle}>./blog</a>
-          <a href="#contact" className="mono" style={linkStyle}>./contact</a>
+          <Link href="/#about" className="mono" style={linkStyle}>./about</Link>
+          <Link href="/#experience" className="mono" style={linkStyle}>./experience</Link>
+          <Link href="/#projects" className="mono" style={linkStyle}>./projects</Link>
+          <Link href="/#cyber" className="mono" style={linkStyle}>./cyber</Link>
+          <Link href="/#blog" className="mono" style={linkStyle}>./blog</Link>
+          <Link href="/#contact" className="mono" style={linkStyle}>./contact</Link>
         </div>
 
         <button
@@ -84,12 +85,12 @@ export default function Navbar() {
           borderTop: '0.5px solid var(--border)',
           gap: '16px',
         }}>
-          <a href="#about" className="mono" onClick={() => setMenuOpen(false)} style={mobileLinkStyle}>./about</a>
-          <a href="#experience" className="mono" onClick={() => setMenuOpen(false)} style={mobileLinkStyle}>./experience</a>
-          <a href="#projects" className="mono" onClick={() => setMenuOpen(false)} style={mobileLinkStyle}>./projects</a>
-          <a href="#cyber" className="mono" onClick={() => setMenuOpen(false)} style={mobileLinkStyle}>./cyber</a>
-          <a href="#blog" className="mono" onClick={() => setMenuOpen(false)} style={mobileLinkStyle}>./blog</a>
-          <a href="#contact" className="mono" onClick={() => setMenuOpen(false)} style={mobileLinkStyle}>./contact</a>
+          <Link href="/#about" className="mono" onClick={() => setMenuOpen(false)} style={mobileLinkStyle}>./about</Link>
+          <Link href="/#experience" className="mono" onClick={() => setMenuOpen(false)} style={mobileLinkStyle}>./experience</Link>
+          <Link href="/#projects" className="mono" onClick={() => setMenuOpen(false)} style={mobileLinkStyle}>./projects</Link>
+          <Link href="/#cyber" className="mono" onClick={() => setMenuOpen(false)} style={mobileLinkStyle}>./cyber</Link>
+          <Link href="/#blog" className="mono" onClick={() => setMenuOpen(false)} style={mobileLinkStyle}>./blog</Link>
+          <Link href="/#contact" className="mono" onClick={() => setMenuOpen(false)} style={mobileLinkStyle}>./contact</Link>
         </div>
       )}
     </nav>

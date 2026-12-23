@@ -1,3 +1,7 @@
+import Link from 'next/link'
+import { posts } from '../blog/posts'
+import { statusStyles } from './Projects'
+
 export default function Blog() {
   return (
     <section id="blog" style={{
@@ -34,27 +38,65 @@ export default function Blog() {
           I'll be using this space to share thoughts on engineering leadership, AI, cyber security, delivery, and the technology challenges shaping modern organisations. Some posts will be technical, some strategic, and some simply lessons learned along the way.
         </p>
 
-        <div style={{
-          background: 'var(--bg-secondary)',
-          border: '0.5px solid var(--border)',
-          borderRadius: '8px',
-          padding: '32px',
-          textAlign: 'center',
-        }}>
-          <p className="mono" style={{
-            fontSize: '13px',
-            color: 'var(--text-secondary)',
-            marginBottom: '8px',
-          }}>
-            // no posts yet
-          </p>
-          <p style={{
-            fontSize: '14px',
-            color: 'var(--text-secondary)',
-            opacity: 0.6,
-          }}>
-            First post coming soon.
-          </p>
+        <div className="projects-grid">
+          {posts.map(post => {
+            const published = post.status === 'Published'
+            const linked = published || post.preview
+            const colours = published ? statusStyles['Live'] : statusStyles['Planned']
+            const boxStyle = {
+              background: colours.background,
+              border: '0.5px solid ' + colours.border,
+              borderRadius: '8px',
+              padding: '28px',
+              display: 'flex',
+              flexDirection: 'column',
+              color: 'var(--text-primary)',
+              textDecoration: 'none',
+            }
+            const content = (
+              <>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '16px' }}>
+                  <h3 style={{ fontSize: '20px', fontWeight: 500, lineHeight: 1.3, minWidth: 0, overflowWrap: 'anywhere' }}>{post.title}</h3>
+                  <span className="mono" style={{
+                    fontSize: '11px',
+                    padding: '3px 8px',
+                    borderRadius: '4px',
+                    color: colours.color,
+                    border: '0.5px solid',
+                    borderColor: colours.color,
+                    background: colours.color + '15',
+                    flexShrink: 0,
+                    whiteSpace: 'nowrap',
+                  }}>
+                    {post.status}
+                  </span>
+                </div>
+                <p style={{
+                  fontSize: '14px',
+                  color: 'var(--text-secondary)',
+                  lineHeight: 1.7,
+                }}>
+                  {post.description}
+                </p>
+                {linked && (
+                  <p className="mono" style={{
+                    fontSize: '12px',
+                    color: 'var(--accent)',
+                    marginTop: 'auto',
+                    paddingTop: '20px',
+                  }}>
+                    {published ? 'read post →' : "what's coming →"}
+                  </p>
+                )}
+              </>
+            )
+
+            return linked ? (
+              <Link key={post.slug} href={'/blog/' + post.slug} style={boxStyle}>{content}</Link>
+            ) : (
+              <div key={post.slug} style={boxStyle}>{content}</div>
+            )
+          })}
         </div>
       </div>
     </section>
