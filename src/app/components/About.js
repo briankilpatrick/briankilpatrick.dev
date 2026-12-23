@@ -28,16 +28,19 @@ export default function About() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-            I spent thirteen years at WANdisco - later Cirata - growing from a junior QA engineer into a Director of Engineering, leading teams across the UK, US, Europe, India, and South America.
+            I'm an engineering leader looking for my next role, leading engineers and the managers around them.
           </p>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-            That journey wasn't a straight line. I moved through software development, scrum mastering, project management, and engineering management before stepping into the director role. Each step taught me something the last one couldn't.
+            Most recently I was Head of Engineering at Oak National Academy, a government-funded body providing free curriculum resources and AI tools for teachers. I led the engineering managers behind nine teams and about fifty engineers, brought structure to a function that had grown fast, led hiring and tightened up security.
           </p>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-            What I'm most proud of isn't a product or a metric. It's the teams. Building engineers and managers into a self-organising unit that held itself accountable, cared about quality, and brought a genuine can-do attitude to hard problems - that's the work I'm most satisfied by.
+            I started out testing software, then writing it, and worked my way up to running the teams that build it. Before Oak I was Director of Engineering at an enterprise software company, leading around thirty people across the UK, US, Europe, India and South America.
           </p>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-            Now I'm in a new chapter. Hands-on with AI tooling, working through a structured cyber security path, and building Guardian - a security intelligence tool for remote workers. Still leading where I can. Still learning. Always figuring out what's next.
+            I lead by bringing people with me rather than directing from above. That means clear priorities, honest feedback and light-touch standards. What I'm most proud of isn't a product or a metric, it's the teams: engineers who grew into leads, and people who cared about quality and held themselves accountable.
+          </p>
+          <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
+            I like to know how things work, so I stay hands-on. I'm building 4 Aces, a team of four AI agents that plan, build, test and release software the way a human team would, to see how far that can really go. I'm also building Guardian, a security tool for remote workers, and working through cyber security training.
           </p>
         </div>
       </div>

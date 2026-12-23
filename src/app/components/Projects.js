@@ -1,39 +1,69 @@
+const statusStyles = {
+  'In development': {
+    color: '#d29922',
+    background: 'rgba(210,153,34,0.13)',
+    border: 'rgba(210,153,34,0.45)',
+  },
+  'Live': {
+    color: 'var(--green)',
+    background: 'rgba(63,185,80,0.13)',
+    border: 'rgba(63,185,80,0.45)',
+  },
+  'Planned': {
+    color: '#8b949e',
+    background: 'rgba(139,148,158,0.13)',
+    border: 'rgba(139,148,158,0.45)',
+  },
+}
+
 export default function Projects() {
   const projects = [
     {
       tag: '// active build',
+      title: '4 Aces',
+      subtitle: 'An AI software delivery team',
+      description: "Can a team of AI agents deliver software the way a human team does? Four agents, Product, Dev, QA and Release, work through a Jira board and a GitHub repo. I write the spec and review the work.",
+      status: 'In development',
+      badges: ['AI Agents', 'Claude Code', 'MCP', 'Jira', 'GitHub'],
+    },
+    {
+      tag: '// up next',
+      title: 'AI-Assisted Trading Platform',
+      subtitle: 'Testing trading ideas with real data',
+      description: "The first full-size project for the 4 Aces team. It will test trading ideas against historical market data, then run them on paper before any real money is involved. The aim is to find out what actually holds up, not to chase a magic formula.",
+      status: 'Planned',
+      badges: ['Python', 'Market Data', 'Backtesting', 'AI Agents'],
+    },
+    {
+      tag: '// active build',
       title: 'Guardian',
       subtitle: 'Environmental Security Intelligence',
-      description: "The office has locks on the doors, controlled access, locked down WiFi, firewalls, and protected repositories. Your home has none of that. Most people now work from home, a coffee shop, or a hotel room without giving it a second thought. But your home network might have a dozen other devices on it - laptops, phones, smart TVs, doorbells, children's tablets, smart watches. Your device might be fine, but if it trusts another device on the same network that isn't, you're exposed. Guardian uses AI to monitor your network context and give you a heads-up before you're compromised too far. I've seen it happen - it's more common than people think.",
+      description: "Your office has locked down WiFi and firewalls. Your home has smart TVs, tablets and doorbells all sharing one network. Guardian checks the network around you and warns you before a problem reaches your device.",
       status: 'In development',
-      statusColor: '#d29922',
       badges: ['AI', 'Cyber Security', 'Python'],
     },
     {
       tag: '// active build',
-      title: 'Enterprise Knowledge Assistant',
-      subtitle: 'Private LLM - Document Intelligence & Conversational AI',
-      description: "Most enterprise knowledge is locked away in documentation, codebases, training materials, and white papers that nobody can find when they need it. This project explores what happens when you give that content to a private, locally hosted LLM and let people ask it questions. Three use cases drive it: 1) customers getting instant accurate answers without waiting for support, 2) staff onboarding and training through conversation rather than manuals, and 3) support teams resolving issues faster with an AI that actually knows the product. The questions people ask are as valuable as the answers - every interaction is a signal about what's missing, unclear, or undocumented, feeding into product roadmaps, sales pipelines, training materials and better customer interactions.",
+      title: 'Cortex',
+      subtitle: 'Private AI assistant',
+      description: "Most company knowledge is buried in documents nobody can find. Cortex uses a private, locally hosted LLM to answer questions from it, so nothing leaves the building.",
       status: 'In development',
-      statusColor: '#d29922',
       badges: ['Python', 'Local LLM', 'RAG', 'Private AI'],
     },
     {
       tag: '// this site',
       title: 'briankilpatrick.dev',
       subtitle: 'Personal site and project hub',
-      description: "Building projects keeps you sharp. It's been a while since I had reason to look at modern hosting, current frameworks, or what GenAI-assisted development actually feels like in practice. This site gave me all of that - a reason to get hands-on with a modern stack, iterate over something until it felt right, and end up with something useful. It hosts my projects, tracks my progression, and reminded me that building things is still something I enjoy.",
+      description: "A reason to get hands-on with a modern stack and AI-assisted development. It hosts my projects and tracks what I'm learning.",
       status: 'Live',
-      statusColor: 'var(--green)',
       badges: ['Next.js', 'Vercel', 'JavaScript'],
     },
     {
-      tag: '// in progress',
+      tag: '// planned',
       title: 'Holiday Rental Platform',
-      subtitle: 'Full-stack booking platform - AWS',
-      description: "A deliberately different stack to everything else I'm building. The goal is a fully functional holiday rental site - calendar, booking logic, payments, photo-heavy design - but the real purpose is learning cloud infrastructure properly. AWS for hosting and storage, Lambda for booking logic, a real database - likely Postgres, Stripe for payments. Different framework, different backend, different hosting. By the end it's a genuine breadth of experience across stacks, clouds, and real-world engineering challenges.",
-      status: 'In progress / planning',
-      statusColor: '#d29922',
+      subtitle: 'Full-stack booking platform on AWS',
+      description: "A booking site with a calendar and payments, built on a deliberately different stack. The real purpose is to learn cloud infrastructure properly.",
+      status: 'Planned',
       badges: ['AWS', 'React', 'Node.js', 'Stripe'],
     },
   ]
@@ -63,13 +93,15 @@ export default function Projects() {
           What I'm building
         </h2>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+        <div className="projects-grid">
           {projects.map(project => (
             <div key={project.title} style={{
-              background: 'var(--bg-secondary)',
-              border: '0.5px solid var(--border)',
+              background: statusStyles[project.status].background,
+              border: '0.5px solid ' + statusStyles[project.status].border,
               borderRadius: '8px',
               padding: '28px',
+              display: 'flex',
+              flexDirection: 'column',
             }}>
               <p className="mono" style={{
                 fontSize: '11px',
@@ -79,16 +111,18 @@ export default function Projects() {
               }}>
                 {project.tag}
               </p>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '4px' }}>
-                <h3 style={{ fontSize: '20px', fontWeight: 500 }}>{project.title}</h3>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '4px' }}>
+                <h3 style={{ fontSize: '20px', fontWeight: 500, lineHeight: 1.3, minWidth: 0, overflowWrap: 'anywhere' }}>{project.title}</h3>
                 <span className="mono" style={{
                   fontSize: '11px',
                   padding: '3px 8px',
                   borderRadius: '4px',
-                  color: project.statusColor,
+                  color: statusStyles[project.status].color,
                   border: '0.5px solid',
-                  borderColor: project.statusColor,
-                  background: project.statusColor + '15',
+                  borderColor: statusStyles[project.status].color,
+                  background: statusStyles[project.status].color + '15',
+                  flexShrink: 0,
+                  whiteSpace: 'nowrap',
                 }}>
                   {project.status}
                 </span>
@@ -109,7 +143,7 @@ export default function Projects() {
               }}>
                 {project.description}
               </p>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: 'auto' }}>
                 {project.badges.map(badge => (
                   <span key={badge} className="mono" style={{
                     fontSize: '11px',
