@@ -36,7 +36,7 @@ export default function PostBody() {
       <h2>The rules of the game</h2>
       <p>The Aces follow the same rules I’d expect from a human team, because the rules are where most delivery problems start. Every ticket moves across a Jira board in five columns: To Do, In Progress, In QA, Ready for Release and Done.</p>
       <ol>
-        <li>The Product Ace turns my spec into epics and stories. I review the backlog before anything gets built.</li>
+        <li>The Product Ace turns my spec into epics and stories, and I review that backlog before anything gets built. Then each night it picks the next few stories and creates a sprint for that night’s work.</li>
         <li>The Dev Ace picks up one story at a time, writes the code and its unit tests, and merges it to main once every test passes. Every commit message carries the Jira ticket number.</li>
         <li>The QA Ace tests it on main, alongside everything else that’s been built: integration tests first, then exploratory testing against both the ticket and the spec.</li>
         <li>If QA is happy, the ticket moves to Ready for Release. If not, QA reopens it with comments, and Dev fixes it before starting anything new.</li>
