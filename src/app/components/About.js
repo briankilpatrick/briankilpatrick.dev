@@ -31,7 +31,7 @@ export default function About() {
             I'm an engineering leader looking for my next role, leading engineers and the managers around them.
           </p>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-            Most recently I was Head of Engineering at Oak National Academy, a government-funded body providing free curriculum resources and AI tools for teachers. I led the engineering managers behind nine teams and about fifty engineers, brought structure to a function that had grown fast, led hiring and tightened up security.
+            I'm currently Head of Engineering at Oak National Academy, a government-funded body providing free curriculum resources and AI tools for teachers. I lead the engineering managers behind nine teams and about fifty engineers. Since joining I've brought structure to a function that had grown fast, led hiring and tightened up security.
           </p>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
             I started out testing software, then writing it, and worked my way up to running the teams that build it. Before Oak I was Director of Engineering at an enterprise software company, leading around thirty people across the UK, US, Europe, India and South America.

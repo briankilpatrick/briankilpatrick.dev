@@ -8,7 +8,7 @@ export default function Experience() {
           title: 'Head of Engineering',
           period: 'Aug 2026 - Jan 2027',
           current: true,
-          description: "My first public sector role, on a fixed-term contract. Oak is a government-funded body providing free curriculum resources and AI tools for teachers. I led four engineering managers and a delivery manager, covering nine teams and about fifty engineers. The job was bringing structure to a function that had grown fast, hiring platform engineers, and leading the engineering side of a company-wide privileged access programme.",
+          description: "My first public sector role, on a fixed-term contract. Oak is a government-funded body providing free curriculum resources and AI tools for teachers. I lead four engineering managers and a delivery manager, covering nine teams and about fifty engineers. The job is bringing structure to a function that has grown fast, hiring platform engineers, and leading the engineering side of a company-wide privileged access programme.",
           badges: ['Engineering Leadership', 'Public Sector', 'Security', 'Privileged Access', 'Hiring'],
         },
       ],
@@ -36,7 +36,7 @@ export default function Experience() {
           badges: ['Agile', 'Scrum', 'SAFe', 'Value Delivery', 'Continuous Improvement'],
         },
         {
-          title: 'Software Developer',
+          title: 'Software Developer / Senior Software Developer',
           period: '2014 - 2018',
           badges: ['Java', 'Linux', 'Bash', 'CI/CD', 'Build & Release'],
         },
